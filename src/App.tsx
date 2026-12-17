@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Activity, Archive, ArrowLeft, Box, CarFront, Check, Circle, CircleHelp,
   ClipboardList, FilePlus2, FolderOpen, Gauge, Grid3X3, Layers3, LayoutDashboard,
   LineChart, MousePointer2, Plus, Redo2, Save, Search, Settings2, Shapes,
   Trash2, Undo2, X, ZoomIn, ZoomOut, Ruler, Wrench
 } from "lucide-react";
-import { createProjectModel, type CadShape, type Project, type ShapeKind, type UnitSystem } from "./core/model";
+import { createProjectModel, type CadShape, type Project, type UnitSystem } from "./core/model";
 import { distance, normalizeRect } from "./core/geometry2d";
 import { convertLength, formatLength } from "./core/units";
 import { projectRepository } from "./core/projectRepository";
@@ -113,7 +113,7 @@ function App() {
       <div className="page-content">
         {activeModule === "dashboard" && <Dashboard projects={projects} loading={loading} onCreate={() => setShowCreate(true)} onOpen={project => {setActiveProjectId(project.id);setActiveModule("cad");}} onDelete={deleteProject}/>}
         {activeModule === "cad" && (activeProject
-          ? <CadWorkspace project={activeProject} onChange={updateProject} onBack={() => setActiveModule("dashboard")}/>
+          ? <CadWorkspace key={activeProject.id} project={activeProject} onChange={updateProject} onBack={() => setActiveModule("dashboard")}/>
           : <div className="no-project"><Ruler size={34}/><h2>CAD Workspace</h2><p>Crie ou abra um projeto para começar a desenhar.</p><button className="primary-button" onClick={() => setShowCreate(true)}><Plus size={16}/> Novo projeto</button></div>)}
         {activeModule !== "dashboard" && activeModule !== "cad" && <ModulePage moduleId={activeModule} onCreate={() => setShowCreate(true)}/>}
       </div>
@@ -148,7 +148,7 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
   const doc = project.document;
   const selectedShape = doc.shapes.find(shape => shape.id === selected) ?? null;
   const setShapes = (shapes:CadShape[]) => onChange({...project,updatedAt:new Date().toISOString(),document:{...doc,shapes,updatedAt:new Date().toISOString()}});
-  const pointFromEvent = (event:React.PointerEvent<SVGSVGElement>) => {
+  const pointFromEvent = (event:ReactPointerEvent<SVGSVGElement>) => {
     const rect = svgRef.current!.getBoundingClientRect();
     return {x:Math.max(0,Math.min(doc.width,(event.clientX-rect.left)*doc.width/rect.width)),y:Math.max(0,Math.min(doc.height,(event.clientY-rect.top)*doc.height/rect.height))};
   };
@@ -179,7 +179,7 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
     setUnit(next);onChange(updated);
   };
   const removeSelected=()=>{if(!selected)return;setShapes(doc.shapes.filter(shape=>shape.id!==selected));setSelected(null);};
-  const tools:[Tool,string,typeof MousePointer2][]=[["select","Selecionar",MousePointer2],["line","Linha",LineChart],["rectangle","Retângulo",Shapes],["circle","Círculo",Circle]];
+  const tools:[Tool,string,LucideIcon][]=[["select","Selecionar",MousePointer2],["line","Linha",LineChart],["rectangle","Retângulo",Shapes],["circle","Círculo",Circle]];
   return <div className="cad-page">
     <div className="cad-header"><div><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> Projetos</button><h1>{project.name}</h1><p>CAD 2D · Desenho técnico vetorial</p></div><div className="cad-save"><span className="live-dot"/> Salvamento automático</div></div>
     <div className="cad-toolbar"><div className="tool-group">{tools.map(([id,label,Icon])=><button key={id} title={label} className={tool===id?"tool-button active":"tool-button"} onClick={()=>{setTool(id);setStart(null);}}><Icon size={16}/><span>{label}</span></button>)}</div><div className="toolbar-right"><label>Unidade<select value={unit} onChange={event=>changeUnit(event.target.value as UnitSystem)}><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option></select></label><span className="canvas-size">{doc.width} × {doc.height} {unit}</span></div></div>
