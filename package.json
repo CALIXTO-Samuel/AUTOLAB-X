@@ -1,8 +1,8 @@
 {
   "name": "autolab-x",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Ambiente desktop offline de criação e engenharia automotiva",
+  "description": "Plataforma desktop de CAD e engenharia automotiva profissional",
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite",
@@ -32,20 +32,8 @@
   "build": {
     "appId": "com.calixstos.autolabx",
     "productName": "AUTOLAB X",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "desktop/**/*",
-      "package.json"
-    ],
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "category": "public.app-category.developer-tools"
-    }
+    "directories": { "output": "release" },
+    "files": ["dist/**/*", "desktop/**/*", "package.json"],
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.developer-tools" }
   }
 }
