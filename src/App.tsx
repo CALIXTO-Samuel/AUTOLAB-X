@@ -157,7 +157,7 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
     if(event.button!==0)return;
     const p=pointFromEvent(event);setStart(p);svgRef.current?.setPointerCapture(event.pointerId);
   };
-  const pointerUp = (event:React.PointerEvent<SVGSVGElement>) => {
+  const pointerUp = (event:ReactPointerEvent<SVGSVGElement>) => {
     if(!start || tool==="select")return;
     const end=pointFromEvent(event);let shape:CadShape;
     if(tool==="circle") {
