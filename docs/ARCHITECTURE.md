@@ -42,7 +42,7 @@ Serviços separados para propriedades de massa, centro de gravidade, relações 
 Motores especializados serão integrados por adaptadores. CalculiX é candidato para análise estrutural por elementos finitos. Project Chrono ou outra solução será avaliada para dinâmica multicorpos/veicular. Não desenvolver solver avançado próprio sem escopo, validação e comparação com referências.
 
 ### Persistência
-SQLite poderá armazenar metadados, índices, preferências, histórico e relações. Geometrias, malhas, anexos e resultados volumosos poderão ser armazenados em arquivos dentro de um pacote de projeto versionado. O formato deve permitir migrações, recuperação e backups.
+Na versão 0.2.0, o aplicativo persiste a coleção de projetos em JSON no diretório userData do Electron, com escrita temporária e renomeação atômica. O renderer acessa esse repositório por uma API restrita no preload/IPC. O modo navegador usa localStorage apenas como fallback de desenvolvimento. Em versões futuras, SQLite será avaliado para metadados, índices, histórico e relações; geometrias, malhas e resultados volumosos poderão ficar em arquivos dentro de um pacote de projeto versionado. O formato deve permitir migrações, recuperação e backups.
 
 ### Serviços online opcionais
 Sincronização, bibliotecas compartilhadas, atualizações e colaboração poderão ser oferecidas remotamente. O núcleo local deve abrir e editar projetos locais sem depender desses serviços.
