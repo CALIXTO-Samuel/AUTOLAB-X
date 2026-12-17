@@ -28,6 +28,12 @@ npm install
 npm run desktop:dev
 ```
 
+## Testes
+
+```bash
+npm run test:run
+```
+
 ## Build
 ```bash
 npm run build
