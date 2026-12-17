@@ -1,56 +1,54 @@
-# AUTOLAB X
+# AUTOLAB X — Garage Edition
 
-**Plataforma desktop de CAD e engenharia automotiva profissional.**
+AUTOLAB X é um aplicativo local para criação recreativa de veículos. Ele abre em uma janela própria no macOS usando Electron, React, TypeScript e Vite. **Não gera instalador, .dmg ou aplicativo distribuível.**
 
-O AUTOLAB X está sendo desenvolvido para criar, editar, montar, analisar e documentar veículos, componentes e conjuntos mecânicos. A prioridade é geometria editável, propriedades físicas, cálculos rastreáveis, simulações fundamentadas e documentação técnica.
+## Versão 0.3.0
 
-## Estado atual — 0.2.0
+Implementado:
+- Catálogo navegável com 25 componentes conceituais AUTOLAB.
+- Busca por nome, descrição e especificações.
+- Filtros por motor, transmissão, chassis, suspensão, freios, rodas, carroceria e elétrica.
+- Montador com oito sistemas e seleção, troca e remoção de componentes.
+- Garagem com criação, edição e exclusão de veículos.
+- Salvamento automático local.
+- Resumo recreativo de massa, potência e valor ilustrativo.
 
-Implementado nesta versão:
-- Aplicativo desktop Electron com preload e IPC isolado.
-- Gerenciamento de projetos com armazenamento persistente local no aplicativo.
-- Fallback de armazenamento no navegador para desenvolvimento.
-- CAD 2D vetorial com linhas, retângulos e círculos.
-- Seleção, edição de propriedades, cores e exclusão de entidades.
-- Conversão de unidades entre mm, cm, m e polegadas.
-- Salvamento automático de documentos.
+Limites:
+- Os itens são componentes conceituais; especificações e preços são ilustrativos.
+- Compatibilidade mecânica ainda não é verificada automaticamente.
+- A prévia é uma ilustração, não um modelo 3D editável.
+- Corridas, direção, física e danos ainda não estão implementados.
+- Não há modo profissional, CAD ou simulação técnica nesta edição.
 
-Ainda não implementados: CAD 3D paramétrico, importação/exportação STEP/DXF, materiais técnicos completos, montagens mecânicas, Vehicle Builder, cálculos de engenharia e solvers de simulação.
+## Executar no Mac
 
-## Requisitos
-- Node.js 20 ou superior
-- npm
-- macOS para executar e empacotar o aplicativo desktop
+Requisitos: Node.js 20+ e npm.
 
-## Desenvolvimento
 ```bash
 npm install
 npm run desktop:dev
 ```
 
-## Testes
+O comando inicia o Vite local e abre uma janela própria do AUTOLAB X. Para encerrar, feche a janela ou use Ctrl+C no terminal.
+
+## Validar
 
 ```bash
 npm run test:run
+npm run build
 ```
 
-## Build
-```bash
-npm run build
-npm run desktop:build
-```
+Não existe comando de empacotamento ou geração de instalador nesta edição.
+
+## Dados locais
+
+A garagem é salva no armazenamento local do perfil Electron. Os dados não são enviados a um servidor.
 
 ## Estrutura
-- `src/core/`: domínio, unidades, geometria e persistência.
-- `src/App.tsx`: interface e workspace CAD 2D.
-- `src/types/`: contratos TypeScript.
-- `desktop/`: processo principal e preload Electron.
-- `docs/`: arquitetura, roadmap e padrões de engenharia.
+- `src/data/catalog.ts`: catálogo inicial.
+- `src/components/ComponentCatalog.tsx`: busca, filtros e seleção de peças.
+- `src/components/VehicleBuilder.tsx`: montagem de veículos.
+- `src/App.tsx`: navegação, garagem e persistência.
+- `desktop/`: janela local Electron.
 
-## Documentação
-- [Arquitetura](docs/ARCHITECTURE.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Padrões de engenharia](docs/ENGINEERING_STANDARDS.md)
-- [Changelog](CHANGELOG.md)
-
-Os módulos planejados não são anunciados como concluídos. Cálculos e simulações só serão apresentados como resultados técnicos após implementação e validação com casos de referência.
+Consulte [CHANGELOG.md](CHANGELOG.md).
