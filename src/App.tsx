@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Activity, Archive, ArrowLeft, Box, CarFront, Check, Circle, CircleHelp,
-  ClipboardList, FilePlus2, FolderOpen, Gauge, Grid3X3, Layers3, LayoutDashboard,
-  LineChart, MousePointer2, Plus, Redo2, Save, Search, Settings2, Shapes,
-  Trash2, Undo2, X, ZoomIn, ZoomOut, Ruler, Wrench
+  ClipboardList, FilePlus2, FolderOpen, Grid3X3, Layers3, LayoutDashboard,
+  LineChart, MousePointer2, Plus, Search, Shapes, Trash2, X, Ruler, Wrench,
+  type LucideIcon
 } from "lucide-react";
 import { createProjectModel, type CadShape, type Project, type UnitSystem } from "./core/model";
 import { distance, normalizeRect } from "./core/geometry2d";
@@ -152,7 +152,7 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
     const rect = svgRef.current!.getBoundingClientRect();
     return {x:Math.max(0,Math.min(doc.width,(event.clientX-rect.left)*doc.width/rect.width)),y:Math.max(0,Math.min(doc.height,(event.clientY-rect.top)*doc.height/rect.height))};
   };
-  const pointerDown = (event:React.PointerEvent<SVGSVGElement>) => {
+  const pointerDown = (event:ReactPointerEvent<SVGSVGElement>) => {
     if(tool==="select") {setSelected(null);return;}
     if(event.button!==0)return;
     const p=pointFromEvent(event);setStart(p);svgRef.current?.setPointerCapture(event.pointerId);
