@@ -1,0 +1,12 @@
+import { Search, Plus } from "lucide-react";
+import { catalog, type Category, type Part } from "../data/catalog";
+type Props={category:Category|"Todas";onCategory:(v:Category|"Todas")=>void;search:string;onSearch:(v:string)=>void;onAdd:(p:Part)=>void};
+const categories:Category[]=["Motor","Transmissão","Chassis","Suspensão","Freios","Rodas","Carroceria","Elétrica"];
+export function ComponentCatalog({category,onCategory,search,onSearch,onAdd}:Props){
+ const items=catalog.filter(p=>(category==="Todas"||p.category===category)&&[p.name,p.description,p.category,...Object.values(p.specs)].join(" ").toLowerCase().includes(search.toLowerCase()));
+ return <section className="catalog-page"><div className="page-heading"><div><span className="eyebrow">AUTOLAB ORIGINALS / COMPONENT LIBRARY</span><h1>Catálogo de peças</h1><p>Explore componentes e adicione-os aos seus projetos.</p></div><b className="catalog-count">{items.length} peças</b></div>
+ <label className="catalog-search"><Search size={16}/><input value={search} onChange={e=>onSearch(e.target.value)} placeholder="Buscar motor, transmissão, suspensão..."/></label>
+ <div className="category-pills"><button className={category==="Todas"?"category-pill active":"category-pill"} onClick={()=>onCategory("Todas")}>Todas</button>{categories.map(c=><button key={c} className={category===c?"category-pill active":"category-pill"} onClick={()=>onCategory(c)}>{c}</button>)}</div>
+ <div className="catalog-grid">{items.map(p=><article className="part-card" key={p.id}><div className="part-visual"><span>{p.category}</span><strong>{p.category==="Motor"?"⚙":p.category==="Rodas"?"◉":p.category==="Carroceria"?"▱":"◇"}</strong></div><div className="part-card-body"><small className="part-maker">AUTOLAB ORIGINALS</small><h3>{p.name}</h3><p>{p.description}</p><div className="part-specs">{Object.entries(p.specs).map(([k,v])=><div key={k}><span>{k}</span><b>{v}</b></div>)}</div><div className="part-card-footer"><span>{p.mass} kg<small>Massa ilustrativa</small></span><b>{p.price.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}<small>Valor fictício</small></b></div><button className="add-part-button" onClick={()=>onAdd(p)}><Plus size={15}/> Adicionar ao veículo</button></div></article>)}</div>
+ {items.length===0&&<div className="empty-panel">Nenhuma peça encontrada.</div>}<p className="catalog-disclaimer">Os componentes são conceituais. Valores e especificações são ilustrativos e destinados à montagem recreativa.</p></section>;
+}
