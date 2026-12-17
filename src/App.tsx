@@ -13,8 +13,9 @@ export default function App(){
  const [category,setCategory]=useState<Category|"Todas">("Todas");
  const [search,setSearch]=useState("");
  const [notice,setNotice]=useState("");
- useEffect(()=>{try{setVehicles(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch{setVehicles([]);}},[]);
- useEffect(()=>{localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));},[vehicles]);
+ const [hydrated,setHydrated]=useState(false);
+ useEffect(()=>{try{setVehicles(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch{setVehicles([]);}finally{setHydrated(true);}},[]);
+ useEffect(()=>{if(hydrated)localStorage.setItem(STORAGE_KEY,JSON.stringify(vehicles));},[vehicles,hydrated]);
  const active=vehicles.find(v=>v.id===activeId)??null;
  const saveVehicle=(v:Vehicle)=>setVehicles(current=>current.map(x=>x.id===v.id?v:x));
  const createVehicle=()=>{const v:Vehicle={id:crypto.randomUUID(),name:"Novo veículo",category:"Esportivo",parts:{},updatedAt:new Date().toISOString()};setVehicles(current=>[v,...current]);setActiveId(v.id);setScreen("builder");};
