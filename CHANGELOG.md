@@ -2,14 +2,18 @@
 
 ## 0.2.0 — Engineering Core e CAD 2D
 - Adicionado domínio tipado de projetos e documentos CAD 2D.
-- Adicionado repositório de projetos com armazenamento persistente no Electron e fallback no navegador.
-- Adicionada comunicação IPC isolada por preload e validação básica de documentos no processo principal.
-- Implementadas ferramentas CAD 2D para linhas, retângulos e círculos em SVG vetorial.
-- Adicionada seleção de entidades, edição de posição e dimensões, cor e exclusão.
+- Adicionado armazenamento persistente local no Electron por IPC isolado e escrita atômica em JSON.
+- Adicionado fallback de armazenamento no navegador.
+- Implementadas ferramentas CAD vetoriais para linhas, retângulos e círculos.
+- Adicionadas seleção, edição de posição/dimensões, cores e exclusão de entidades.
 - Adicionada conversão entre mm, cm, m e polegadas.
-- Adicionado salvamento automático de projetos.
+- Adicionado salvamento automático.
+- Adicionados desfazer/refazer com atalhos de teclado.
+- Adicionada exportação vetorial SVG.
+- Adicionada suíte inicial de testes para unidades, geometria 2D e exportação SVG.
+- Corrigido workflow de CI para executar testes e build de produção.
 - Reorganizada a interface para o posicionamento de engenharia profissional.
-- Os módulos CAD 3D, solver estrutural, dinâmica veicular e cálculos avançados ainda não estão implementados.
+- CAD 3D, importação/exportação STEP/DXF, materiais avançados, montagens e solvers de simulação ainda não estão implementados.
 
 ## 0.1.0 — Fundação inicial
 - Criada a estrutura inicial do AUTOLAB X para macOS.
