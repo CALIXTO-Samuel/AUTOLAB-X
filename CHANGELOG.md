@@ -1,16 +1,17 @@
 # Changelog
 
+## 0.2.0 — Engineering Core e CAD 2D
+- Adicionado domínio tipado de projetos e documentos CAD 2D.
+- Adicionado repositório de projetos com armazenamento persistente no Electron e fallback no navegador.
+- Adicionada comunicação IPC isolada por preload e validação básica de documentos no processo principal.
+- Implementadas ferramentas CAD 2D para linhas, retângulos e círculos em SVG vetorial.
+- Adicionada seleção de entidades, edição de posição e dimensões, cor e exclusão.
+- Adicionada conversão entre mm, cm, m e polegadas.
+- Adicionado salvamento automático de projetos.
+- Reorganizada a interface para o posicionamento de engenharia profissional.
+- Os módulos CAD 3D, solver estrutural, dinâmica veicular e cálculos avançados ainda não estão implementados.
+
 ## 0.1.0 — Fundação inicial
 - Criada a estrutura inicial do AUTOLAB X para macOS.
 - Adicionada interface React com navegação por módulos.
-- Adicionado painel inicial de projetos e criação local de projetos.
 - Criada base Electron + Vite + TypeScript.
-- Criada documentação inicial de arquitetura.
-- CAD, modelagem 3D, persistência definitiva e simulações permanecem planejados; não são anunciados como concluídos.
-
-## Atualização de direção — Engenharia profissional
-- Posicionamento redefinido como plataforma desktop de CAD e engenharia automotiva.
-- Removida a premissa de funcionamento exclusivamente offline: serviços online poderão ser usados, mas o núcleo de projetos locais deve continuar independente.
-- Roadmap reorganizado para priorizar persistência, sistema de unidades e núcleo CAD antes dos módulos automotivos e simulações.
-- Criados critérios de engenharia para cálculos, materiais, simulações e documentação.
-- Definida a distinção entre visualização 3D, modelagem CAD e simulação física.
