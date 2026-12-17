@@ -7,7 +7,7 @@ const slots=[["chassis","Chassis","Chassis",true],["body","Carroceria","Carrocer
 export function VehicleBuilder({vehicle,onChange,onBack,onCatalog}:Props){
  const [expanded,setExpanded]=useState("engine");
  if(!vehicle)return <div className="empty-panel"><CarFront size={28}/><b>Nenhum veículo selecionado</b><button className="text-button" onClick={onBack}>Voltar à garagem</button></div>;
- const parts = vehicle?.parts ?? {};\n const installed=slots.map(([key,label,category,required])=>({key,label,category,required,part:catalog.find(p=>p.id===parts[key])}));
+ const parts: Record<string,string> = vehicle?.parts ?? {};\n const installed=slots.map(([key,label,category,required])=>({key,label,category,required,part:catalog.find(p=>p.id===parts[key])}));
  const chosen=installed.flatMap(x=>x.part?[x.part]:[]);
  const mass=chosen.reduce((s,p)=>s+p.mass,0),price=chosen.reduce((s,p)=>s+p.price,0);
  const engine=chosen.find(p=>p.slot==="engine");
