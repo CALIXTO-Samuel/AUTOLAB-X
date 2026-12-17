@@ -2,13 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import {
   Activity, Archive, ArrowLeft, Box, CarFront, Check, Circle, CircleHelp,
   ClipboardList, FilePlus2, FolderOpen, Grid3X3, Layers3, LayoutDashboard,
-  LineChart, MousePointer2, Plus, Search, Shapes, Trash2, X, Ruler, Wrench,
+  LineChart, MousePointer2, Plus, Search, Shapes, Trash2, X, Ruler, Wrench, Download, Undo2, Redo2,
   type LucideIcon
 } from "lucide-react";
 import { createProjectModel, type CadShape, type Project, type UnitSystem } from "./core/model";
 import { distance, normalizeRect } from "./core/geometry2d";
 import { convertLength, formatLength } from "./core/units";
 import { projectRepository } from "./core/projectRepository";
+import { exportDocumentSvg } from "./core/svgExport";
 
 type Tool = "select" | "line" | "rectangle" | "circle";
 const modules = [
@@ -144,10 +145,12 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
   const [selected,setSelected] = useState<string|null>(null);
   const [start,setStart] = useState<{x:number;y:number}|null>(null);
   const [unit,setUnit] = useState<UnitSystem>(project.document.unit);
+  const [past,setPast] = useState<CadShape[][]>([]);
+  const [future,setFuture] = useState<CadShape[][]>([]);
   const svgRef = useRef<SVGSVGElement>(null);
   const doc = project.document;
   const selectedShape = doc.shapes.find(shape => shape.id === selected) ?? null;
-  const setShapes = (shapes:CadShape[]) => onChange({...project,updatedAt:new Date().toISOString(),document:{...doc,shapes,updatedAt:new Date().toISOString()}});
+  const applyShapes = (shapes:CadShape[]) => onChange({...project,updatedAt:new Date().toISOString(),document:{...doc,shapes,updatedAt:new Date().toISOString()}});\n  const setShapes = (shapes:CadShape[]) => { setPast(current=>[...current.slice(-39),doc.shapes]); setFuture([]); applyShapes(shapes); };\n  const undo = () => { if(!past.length)return; const previous=past[past.length-1]; setPast(past.slice(0,-1)); setFuture([doc.shapes,...future]); applyShapes(previous); };\n  const redo = () => { if(!future.length)return; const next=future[0]; setFuture(future.slice(1)); setPast([...past,doc.shapes]); applyShapes(next); };\n  const exportSvg = () => { const blob=new Blob([exportDocumentSvg(doc)],{type:"image/svg+xml;charset=utf-8"}); const url=URL.createObjectURL(blob); const link=document.createElement("a"); link.href=url; link.download=`${project.name.replace(/[^a-z0-9-_]+/gi,"-")}.svg`; link.click(); URL.revokeObjectURL(url); };\n  useEffect(()=>{ const handler=(event:KeyboardEvent)=>{ if(!(event.metaKey||event.ctrlKey))return; const key=event.key.toLowerCase(); if(key!=="z"&&key!=="y")return; const target=event.target; if(target instanceof HTMLElement && ["INPUT","SELECT","TEXTAREA"].includes(target.tagName))return; event.preventDefault(); if(event.shiftKey||key==="y")redo(); else undo(); }; window.addEventListener("keydown",handler); return()=>window.removeEventListener("keydown",handler); },[past,future,doc.shapes]);
   const pointFromEvent = (event:ReactPointerEvent<SVGSVGElement>) => {
     const rect = svgRef.current!.getBoundingClientRect();
     return {x:Math.max(0,Math.min(doc.width,(event.clientX-rect.left)*doc.width/rect.width)),y:Math.max(0,Math.min(doc.height,(event.clientY-rect.top)*doc.height/rect.height))};
@@ -182,7 +185,7 @@ function CadWorkspace({project,onChange,onBack}:{project:Project;onChange:(proje
   const tools:[Tool,string,LucideIcon][]=[["select","Selecionar",MousePointer2],["line","Linha",LineChart],["rectangle","Retângulo",Shapes],["circle","Círculo",Circle]];
   return <div className="cad-page">
     <div className="cad-header"><div><button className="back-link" onClick={onBack}><ArrowLeft size={15}/> Projetos</button><h1>{project.name}</h1><p>CAD 2D · Desenho técnico vetorial</p></div><div className="cad-save"><span className="live-dot"/> Salvamento automático</div></div>
-    <div className="cad-toolbar"><div className="tool-group">{tools.map(([id,label,Icon])=><button key={id} title={label} className={tool===id?"tool-button active":"tool-button"} onClick={()=>{setTool(id);setStart(null);}}><Icon size={16}/><span>{label}</span></button>)}</div><div className="toolbar-right"><label>Unidade<select value={unit} onChange={event=>changeUnit(event.target.value as UnitSystem)}><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option></select></label><span className="canvas-size">{doc.width} × {doc.height} {unit}</span></div></div>
+    <div className="cad-toolbar"><div className="tool-group">{tools.map(([id,label,Icon])=><button key={id} title={label} className={tool===id?"tool-button active":"tool-button"} onClick={()=>{setTool(id);setStart(null);}}><Icon size={16}/><span>{label}</span></button>)}</div><div className="toolbar-right"><button className="tool-button" disabled={!past.length} onClick={undo} title="Desfazer (⌘Z)"><Undo2 size={15}/></button><button className="tool-button" disabled={!future.length} onClick={redo} title="Refazer (⌘⇧Z)"><Redo2 size={15}/></button><button className="tool-button" onClick={exportSvg} title="Exportar SVG"><Download size={15}/><span>SVG</span></button><label>Unidade<select value={unit} onChange={event=>changeUnit(event.target.value as UnitSystem)}><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="in">in</option></select></label><span className="canvas-size">{doc.width} × {doc.height} {unit}</span></div></div>
     <div className="cad-layout"><section className="drawing-area"><div className="drawing-topline"><span>MODEL SPACE / XY</span><span>{doc.shapes.length} ENTIDADE(S)</span></div><div className="sheet-wrap"><svg ref={svgRef} className="drawing-sheet" viewBox={`0 0 ${doc.width} ${doc.height}`} onPointerDown={pointerDown} onPointerUp={pointerUp} onPointerCancel={()=>setStart(null)} role="img" aria-label="Área de desenho CAD 2D">
       <defs><pattern id="minorGrid" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M 5 0 L 0 0 0 5" fill="none" stroke="#dce6ee" strokeWidth=".12"/></pattern><pattern id="majorGrid" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="url(#minorGrid)"/><path d="M 25 0 L 0 0 0 25" fill="none" stroke="#c5d5e1" strokeWidth=".25"/></pattern></defs>
       <rect width={doc.width} height={doc.height} fill="#f8fafc"/><rect width={doc.width} height={doc.height} fill="url(#majorGrid)" pointerEvents="none"/>
