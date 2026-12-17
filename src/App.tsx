@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import {
   Activity, Archive, Box, CarFront, ChevronDown, CircleHelp, Cpu,
-  FilePlus2, FolderOpen, Gauge, Layers3, LayoutDashboard, Menu,
+  FilePlus2, FolderOpen, Gauge, Layers3, LayoutDashboard,
   PanelLeftClose, Plus, Search, Settings2, Shapes, ShieldCheck,
-  SlidersHorizontal, Sparkles, Wrench, X
+  SlidersHorizontal, Sparkles, X
 } from "lucide-react";
 
 type Module = { id: string; label: string; icon: typeof Box; group: string; status: string };
