@@ -1,15 +1,14 @@
 {
   "name": "autolab-x",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Plataforma desktop de CAD e engenharia automotiva profissional",
+  "description": "AUTOLAB X Garage Edition — criação recreativa e montagem de veículos",
   "main": "desktop/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "desktop:dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
-    "desktop:build": "npm run build && electron-builder --mac",
     "test:run": "vitest run"
   },
   "dependencies": {
@@ -25,29 +24,9 @@
     "@types/react-dom": "^18.3.5",
     "concurrently": "^9.1.2",
     "electron": "^33.2.1",
-    "electron-builder": "^25.1.8",
     "typescript": "~5.7.2",
     "vite": "^6.0.7",
     "wait-on": "^8.0.1",
     "vitest": "^2.1.9"
-  },
-  "build": {
-    "appId": "com.calixstos.autolabx",
-    "productName": "AUTOLAB X",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "desktop/**/*",
-      "package.json"
-    ],
-    "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "category": "public.app-category.developer-tools"
-    }
   }
-}
+}\n
